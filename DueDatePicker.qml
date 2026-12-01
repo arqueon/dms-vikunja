@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Window
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 import "./JS/vikunja.js" as Vikunja
 
 Item {
@@ -146,7 +147,7 @@ Item {
             }
         }
 
-        DankIcon {
+        DIcon {
             id: fieldChevron
             anchors.right: parent.right
             anchors.rightMargin: Theme.spacingM
@@ -267,7 +268,7 @@ Item {
                 width: parent.width
                 height: 32
 
-                DankActionButton {
+                DActionButton {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     iconName: "chevron_left"
@@ -282,7 +283,7 @@ Item {
                     font.weight: Font.Medium
                 }
 
-                DankActionButton {
+                DActionButton {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     iconName: "chevron_right"
@@ -360,7 +361,7 @@ Item {
                 width: parent.width
                 spacing: Theme.spacingXS
 
-                DankTextField {
+                DTextField {
                     width: 112
                     labelText: "Time"
                     placeholderText: "23:59"
@@ -425,7 +426,7 @@ Item {
                     height: 1
                 }
 
-                DankButton {
+                DButton {
                     id: applyButton
                     text: "Apply"
                     iconName: "check"

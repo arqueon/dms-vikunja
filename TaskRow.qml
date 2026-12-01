@@ -3,6 +3,7 @@ import "./JS/vikunja.js" as Vikunja
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -124,7 +125,7 @@ Item {
                     border.width: 2
                     border.color: root.task.done === true ? Theme.primary : Theme.surfaceVariantText
 
-                    DankIcon {
+                    DIcon {
                         anchors.centerIn: parent
                         visible: root.task.done === true
                         name: "check"
@@ -182,7 +183,7 @@ Item {
                         width: parent.width
                         spacing: Theme.spacingXS
 
-                        DankIcon {
+                        DIcon {
                             name: root.taskDueState === "overdue" ? "warning" : root.taskDueState === "today" ? "schedule" : "event"
                             size: 15
                             color: root.taskDueState === "overdue" ? Theme.error : root.taskDueState === "today" ? Theme.primary : Theme.surfaceVariantText
@@ -207,7 +208,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     color: expandArea.containsMouse ? Theme.withAlpha(Theme.primary, 0.2) : "transparent"
 
-                    DankIcon {
+                    DIcon {
                         anchors.centerIn: parent
                         name: root.expanded ? "expand_less" : "expand_more"
                         size: 20
@@ -284,7 +285,7 @@ Item {
                 Row {
                     spacing: Theme.spacingS
 
-                    DankButton {
+                    DButton {
                         text: "Edit"
                         iconName: "edit"
                         buttonHeight: 30
@@ -295,14 +296,14 @@ Item {
                         }
                     }
 
-                    DankButton {
+                    DButton {
                         text: "Open"
                         iconName: "open_in_new"
                         buttonHeight: 30
                         onClicked: root.openRequested(parseInt(root.task.id))
                     }
 
-                    DankButton {
+                    DButton {
                         text: root.deleteArmed ? "Confirm delete" : "Delete"
                         iconName: "delete"
                         buttonHeight: 30
@@ -321,7 +322,7 @@ Item {
                 visible: root.expanded && root.editing
                 spacing: Theme.spacingS
 
-                DankTextField {
+                DTextField {
                     width: parent.width
                     labelText: "Title"
                     text: root.editTitle
@@ -334,7 +335,7 @@ Item {
                     onTextChanged: root.editDescription = text
                 }
 
-                DankDropdown {
+                DDropdown {
                     width: parent.width
                     text: "Status / progress"
                     options: {
@@ -365,7 +366,7 @@ Item {
                         }
                     }
 
-                    DankDropdown {
+                    DDropdown {
                         width: (parent.width - Theme.spacingS) * 0.44
                         text: "Priority"
                         options: ["No priority", "Low", "Medium", "High", "Urgent", "Do now"]
@@ -446,7 +447,7 @@ Item {
                 Row {
                     spacing: Theme.spacingS
 
-                    DankButton {
+                    DButton {
                         text: "Save"
                         iconName: "check"
                         buttonHeight: 32
@@ -456,7 +457,7 @@ Item {
                         onClicked: root.saveRequested(parseInt(root.task.id), root.editTitle.trim(), root.descriptionForSave(), root.editDone, root.editPercentDone, root.editDue, root.editPriority, root.editProjectId, root.editLabelIds)
                     }
 
-                    DankButton {
+                    DButton {
                         text: "Cancel"
                         buttonHeight: 32
                         onClicked: {

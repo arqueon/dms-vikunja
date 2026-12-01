@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Window
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 import "./JS/vikunja.js" as Vikunja
 
 Item {
@@ -87,7 +88,7 @@ Item {
         border.width: 1
         border.color: pickerPopup.visible ? Theme.primary : Theme.outlineLight
 
-        DankIcon {
+        DIcon {
             id: projectIcon
             anchors.left: parent.left
             anchors.leftMargin: Theme.spacingM
@@ -134,7 +135,7 @@ Item {
             }
         }
 
-        DankIcon {
+        DIcon {
             id: fieldChevron
             anchors.right: parent.right
             anchors.rightMargin: Theme.spacingM
@@ -194,7 +195,7 @@ Item {
                 color: Theme.surfaceText
             }
 
-            DankTextField {
+            DTextField {
                 id: searchField
                 width: parent.width
                 placeholderText: "Search project or parent path"
@@ -257,7 +258,7 @@ Item {
                         border.width: selected ? 1 : 0
                         border.color: Theme.primary
 
-                        DankIcon {
+                        DIcon {
                             id: optionIcon
                             anchors.left: parent.left
                             anchors.leftMargin: Theme.spacingS
@@ -295,7 +296,7 @@ Item {
                             }
                         }
 
-                        DankIcon {
+                        DIcon {
                             id: selectedIcon
                             anchors.right: parent.right
                             anchors.rightMargin: Theme.spacingS
