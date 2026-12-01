@@ -3,6 +3,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Modules.Plugins
 import qs.Widgets
+import qs.DCommon.Widgets
 import "./JS/vikunja.js" as Vikunja
 
 PluginSettings {
@@ -255,7 +256,7 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingS
 
-        DankTextField {
+        DTextField {
             id: tokenField
             width: parent.width - 110 - Theme.spacingS
             height: 38
@@ -263,7 +264,7 @@ PluginSettings {
             placeholderText: "tk_…"
         }
 
-        DankButton {
+        DButton {
             width: 110
             text: "Save token"
             iconName: "key"
@@ -285,7 +286,7 @@ PluginSettings {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        DankButton {
+        DButton {
             width: 120
             text: "Remove token"
             iconName: "key_off"
@@ -297,7 +298,7 @@ PluginSettings {
         }
     }
 
-    DankButton {
+    DButton {
         text: root.testingConnection ? "Testing…" : "Test connection"
         iconName: "network_check"
         buttonHeight: 36
@@ -387,7 +388,7 @@ PluginSettings {
         color: Theme.surfaceText
     }
 
-    DankDropdown {
+    DDropdown {
         width: parent.width
         text: "Project"
         description: root.projectOptions.length > 0

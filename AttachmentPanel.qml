@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Dialogs
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Rectangle {
     id: root
@@ -81,7 +82,7 @@ Rectangle {
                 width: attachmentColumn.width
                 height: 38
 
-                DankIcon {
+                DIcon {
                     id: attachmentIcon
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
@@ -127,7 +128,7 @@ Rectangle {
         Row {
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 text: "Add files"
                 iconName: "upload_file"
                 buttonHeight: 30
@@ -135,7 +136,7 @@ Rectangle {
                 onClicked: root.openFileDialog()
             }
 
-            DankSpinner {
+            DSpinner {
                 visible: root.busy
                 running: visible
                 size: Theme.iconSize

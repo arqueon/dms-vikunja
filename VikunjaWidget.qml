@@ -4,6 +4,7 @@ import qs.Common
 import qs.Modules.Plugins
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "."
 import "./JS/vikunja.js" as Vikunja
 
@@ -393,7 +394,7 @@ PluginComponent {
                         color: addHeaderArea.containsMouse
                             ? Theme.withAlpha(Theme.primary, 0.22) : "transparent"
 
-                        DankIcon {
+                        DIcon {
                             anchors.centerIn: parent
                             name: "add_task"
                             size: Theme.iconSizeSmall + Theme.spacingXS
@@ -421,7 +422,7 @@ PluginComponent {
                         color: refreshHeaderArea.containsMouse
                             ? Theme.withAlpha(Theme.primary, 0.22) : "transparent"
 
-                        DankIcon {
+                        DIcon {
                             anchors.centerIn: parent
                             name: root.isLoading ? "sync" : "refresh"
                             size: Theme.iconSizeSmall + Theme.spacingXS
@@ -483,7 +484,7 @@ PluginComponent {
                                 anchors.centerIn: parent
                                 spacing: Theme.spacingXS
 
-                                DankIcon {
+                                DIcon {
                                     name: modelData.icon
                                     size: Theme.iconSizeSmall
                                     color: parent.parent.selected ? Theme.primary : Theme.surfaceText
@@ -530,7 +531,7 @@ PluginComponent {
                                 width: parent.width
                                 spacing: Theme.spacingS
 
-                                DankTextField {
+                                DTextField {
                                     width: parent.width - 210 - Theme.spacingS * 2
                                     height: 38
                                     placeholderText: "Search tasks, projects, or labels"
@@ -549,7 +550,7 @@ PluginComponent {
                                     Row {
                                         anchors.centerIn: parent
                                         spacing: Theme.spacingXS
-                                        DankIcon { name: "sort"; size: Theme.iconSizeSmall; color: Theme.surfaceText }
+                                        DIcon { name: "sort"; size: Theme.iconSizeSmall; color: Theme.surfaceText }
                                         StyledText {
                                             text: root.sortLabel(root.sortMode)
                                             font.pixelSize: Theme.fontSizeSmall
@@ -578,7 +579,7 @@ PluginComponent {
                                     Row {
                                         anchors.centerIn: parent
                                         spacing: Theme.spacingXS
-                                        DankIcon {
+                                        DIcon {
                                             name: root.showCompleted ? "visibility" : "visibility_off"
                                             size: Theme.iconSizeSmall
                                             color: root.showCompleted ? Theme.primary : Theme.surfaceText
@@ -637,7 +638,7 @@ PluginComponent {
                                             anchors.centerIn: parent
                                             spacing: Theme.spacingXS
 
-                                            DankIcon {
+                                            DIcon {
                                                 name: modelData.icon
                                                 size: Theme.iconSizeSmall
                                                 color: parent.parent.selected ? Theme.primary : Theme.surfaceText
@@ -710,7 +711,7 @@ PluginComponent {
                                     anchors.margins: Theme.spacingM
                                     spacing: Theme.spacingS
 
-                                    DankTextField {
+                                    DTextField {
                                         width: parent.width
                                         labelText: "New task"
                                         placeholderText: "What needs to be done?"
@@ -738,7 +739,7 @@ PluginComponent {
                                             onValueEdited: value => root.quickDue = value
                                         }
 
-                                        DankDropdown {
+                                        DDropdown {
                                             width: (parent.width - Theme.spacingS) * 0.38
                                             text: "Priority"
                                             options: ["No priority", "Low", "Medium", "High", "Urgent", "Do now"]
@@ -793,7 +794,7 @@ PluginComponent {
 
                                     Row {
                                         spacing: Theme.spacingS
-                                        DankButton {
+                                        DButton {
                                             text: root.isMutating ? "Saving…" : "Create task"
                                             iconName: "add_task"
                                             buttonHeight: 32
@@ -803,7 +804,7 @@ PluginComponent {
                                             textColor: Theme.primaryText
                                             onClicked: root.createQuickTask()
                                         }
-                                        DankButton {
+                                        DButton {
                                             text: "Cancel"
                                             buttonHeight: 32
                                             onClicked: root.quickAddOpen = false
@@ -935,7 +936,7 @@ PluginComponent {
                                     border.width: 2
                                     border.color: parent.included ? Theme.primary : Theme.surfaceVariantText
 
-                                    DankIcon {
+                                    DIcon {
                                         anchors.centerIn: parent
                                         visible: parent.parent.included
                                         name: "check"
@@ -1010,7 +1011,7 @@ PluginComponent {
                             color: Theme.surfaceVariantText
                         }
 
-                        DankTextField {
+                        DTextField {
                             id: labelFilter
                             anchors.left: parent.left
                             anchors.right: parent.right
